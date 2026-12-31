@@ -76,7 +76,8 @@ try {
 } catch {}
 const dayNow = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const card = deck.firstElementChild, // the start card
-  START = { id: "start" };
+  START = { id: "start" },
+  equipmentOf = (s) => s.gym || s.part;
 // Work out today's exercises from the picks. What holds no exercises, because they are all hidden, can't be picked.
 const deal = () => {
   const pool = (place, body) =>
@@ -109,7 +110,7 @@ const build = (id) => {
   turning = null;
   const list = today.filter((s) => !hidden.has(s.id));
   S = [START, ...list];
-  parts = [...new Set(list.map((s) => s.part))];
+  parts = [...new Set(list.map(equipmentOf))];
   while (deck.children[1]) deck.children[1].remove(); // the start card stays, and so does the focus on its buttons
   card.insertAdjacentHTML(
     "afterend",
@@ -135,10 +136,10 @@ const show = (i) => {
   cur = i;
   clock = 0;
   near();
-  $("part").textContent = S[i].part || $("name").textContent;
+  $("part").textContent = equipmentOf(S[i]) || $("name").textContent;
   $("top").classList.toggle("home", !i);
   $("sub").ariaLive = i ? "off" : "polite"; // there it says what the picks add up to
-  for (const b of $("parts").children) b.setAttribute("aria-current", b.textContent === S[i].part);
+  for (const b of $("parts").children) b.setAttribute("aria-current", b.textContent === equipmentOf(S[i]));
 };
 const measure = () => deck.getBoundingClientRect().height; // one slide
 let settle,
@@ -236,8 +237,8 @@ const follow = (x) => {
   const d = x < 0 ? 1 : -1;
   if (drag?.d !== d) {
     drag?.el?.remove();
-    const next = parts[parts.indexOf(S[cur].part) + d],
-      j = next ? S.findIndex((s) => s.part === next) : d < 0 && cur ? 0 : -1; // before the first section is the start card
+    const next = parts[parts.indexOf(equipmentOf(S[cur])) + d],
+      j = next ? S.findIndex((s) => equipmentOf(s) === next) : d < 0 && cur ? 0 : -1; // before the first section is the start card
     drag = { d, j };
     if (j >= 0 && !still()) {
       rest(j, true);
@@ -887,7 +888,7 @@ function menu(open = false) {
 }
 $("pick").onclick = () => menu(!popped());
 $("parts").onclick = (e) => {
-  const i = S.findIndex((s) => s.part === e.target.textContent);
+  const i = S.findIndex((s) => equipmentOf(s) === e.target.textContent);
   if (i >= 0) go(i, true);
 };
 $("chimes").insertAdjacentHTML(

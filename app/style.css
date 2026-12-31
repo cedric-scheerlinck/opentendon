@@ -887,29 +887,23 @@ footer:not([data-kind="start"]) #go {
     border-left: 1px solid var(--line);
     padding-left: 20px;
   }
-  #parts {
+  #top #part {
+    display: none;
+  }
+  #top #parts {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
     padding-left: min(8px, 0.8cqw);
+    margin-right: 12px;
   }
-  @container (min-width: 900px) {
-    #top #part {
-      display: none;
-    }
-    #top #parts {
-      display: flex;
-    }
+  #parts::-webkit-scrollbar {
+    display: none;
   }
-  /* In a narrow window the section names go first, down to the current one, then that one too. */
-  @container (max-width: 899px) {
-    #parts {
-      display: none;
-    }
-    #part {
-      display: block;
-    }
-  }
-  @container (max-width: 519px) {
-    #part {
-      display: none;
-    }
+  #parts button {
+    flex: none;
   }
 }
