@@ -4,7 +4,7 @@ Guided tendon training, hands-free. No ads, no sign-up, works offline.
 
 **Open it: <https://cedricscheerlinck.com/opentendon/>**
 
-Pick how long, home or gym and which areas, swipe up, and tap to start. The timer runs through the holds and rests and moves on by itself. Next time, timed routines favour the tendons that have rested longest. Swipe up ↑ to skip or sideways ↔ to change section, then tap to go on from there.
+Pick how long, home or gym and which areas, swipe up, and tap to start. The timer runs through the holds and rests and moves on by itself. Next time, timed routines favour the tendons that have rested longest. Swipe up to skip or sideways to change section, then tap to go on from there. Each exercise has four 20-second holds, starting with an easier one. [Where the holds come from](SOURCES.md) explains the research behind them.
 
 ## Put it on your phone
 
@@ -23,4 +23,4 @@ OpenTendon is built on [OpenStretch](https://github.com/cedric-scheerlinck/opens
 
 [MIT](LICENSE), so do what you like with it. The font is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the [Open Font License](font/OFL.txt).
 
-These exercises are for general training. Ease in, and stop if something hurts. [Where the holds come from](SOURCES.md).
+These exercises are for general training. Ease in, and stop if something hurts.
