@@ -1,25 +1,28 @@
 # OpenTendon
 
-Guided tendon training at home, hands-free. No ads, no sign-up, works offline. It needs a floor, a wall, a doorway, a towel, a sturdy chair and a sofa. Gym exercises are a choice.
+Guided tendon training, hands-free. No ads, no sign-up, works offline.
 
-Pick how long, home or gym, and which parts of the body, swipe up, and tap to start. The timer runs through the holds and moves on by itself, and timed routines favour the tendons that have rested longest.
+**[Open the app](https://www.cedricscheerlinck.com/opentendon/)**
 
-Choose **All** under Time to browse every visible exercise for your place and body selection. Skip to the ones you want. Several may work the same tendon.
+Pick how long, where you're training and which areas to work on. Swipe up and tap to start. The timer takes you through the holds and rests and moves on by itself. Swipe up again to skip or sideways to change section, then tap to carry on.
 
-The web page and the home screen app count visits, each on its own line, with [GoatCounter](https://www.goatcounter.com): the country, the browser and system, and the page that led you here, but not who you are. Opened offline, or when your browser asks not to be tracked, it counts nothing.
+Each exercise has four 20-second holds, starting with an easier one. Timed routines favour the tendons that have rested longest. [Where the holds come from](SOURCES.md) explains the research behind them.
 
-It is built on [OpenStretch](https://github.com/cedric-scheerlinck/openstretch): plain HTML, CSS and JavaScript, with no server, no build step and no dependencies. [AGENTS.md](AGENTS.md) says where everything is, and [SOURCES.md](SOURCES.md) has every source.
+## Put it on your phone
 
-## The holds
+- **iPhone** — Open the link in Safari, tap **Share**, then **Add to Home Screen**. Tap **Add**.
+- **Android** — Open the link in Chrome, tap **⋮**, then **Add to home screen** → **Install**.
 
-Each exercise is four holds of 20 seconds, the first one easy and the rest hard, 3 or 4 days a week for each tendon.
+## Make your own
 
-- [Kubo 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC2278867): these holds made the kneecap tendon stiffer in 12 weeks.
-- [Bohm 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4532714/): in 27 studies, effort mattered most, and holding worked as well as moving.
-- [Lazarczuk 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9474511): more training does not clearly help more.
+1. Press **Fork** at the top of this page.
+2. In your copy, go to **Settings** → **Pages**. Choose **Deploy from a branch**, select **main** and **/(root)**, then press **Save**.
+3. Edit the files, or ask your AI agent to make a change in your copy. Try “Start with a 15-minute gym routine” or “Make it pink”. [AGENTS.md](AGENTS.md) tells it where everything is.
 
-These studies tested the legs. For other tendons, the same holds are a sensible guess.
+OpenTendon is built on [OpenStretch](https://github.com/cedric-scheerlinck/openstretch). It uses plain HTML, CSS and JavaScript. Open `index.html` to run it locally. No build step or dependencies.
 
 ## License
 
-[MIT](LICENSE). The font is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the [Open Font License](font/OFL.txt).
+[MIT](LICENSE).
+
+OpenTendon is for general training. It doesn't provide medical advice.
