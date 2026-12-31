@@ -17,10 +17,10 @@ Pick how long, home or gym and which areas, swipe up, and tap to start. The time
 2. In your copy, open **Settings**, then **Pages**, pick the **main** branch and press **Save**. Your site may take a few minutes to go live.
 3. Edit the files, or point your AI agent at your copy and tell it what you want, like "make it a 10-minute gym routine" or "make it pink". [AGENTS.md](AGENTS.md) tells it where everything is.
 
-Like [OpenStretch](https://github.com/cedric-scheerlinck/openstretch), it uses plain HTML, CSS and JavaScript with no build step or dependencies. Open `index.html` and it runs.
+OpenTendon is built on [OpenStretch](https://github.com/cedric-scheerlinck/openstretch). It uses plain HTML, CSS and JavaScript with no build step or dependencies. Open `index.html` and it runs.
 
 ## License
 
-[MIT](LICENSE), so do what you like with it.
+[MIT](LICENSE), so do what you like with it. The font is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the [Open Font License](font/OFL.txt).
 
 These exercises are for general training. Ease in, and stop if something hurts. [Where the holds come from](SOURCES.md).
