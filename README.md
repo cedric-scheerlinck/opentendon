@@ -14,7 +14,7 @@ Pick how long, home or gym and which areas, swipe up, and tap to start. The time
 ## Make your own
 
 1. Press **Fork** at the top of this page.
-2. In your copy, go to **⚙ Settings** → **Pages**. Choose **Deploy from a branch**, then **main** → **/(root)** → **Save**.
+2. In your copy, go to **Settings** → **Pages**. Choose **Deploy from a branch**, then **main** → **/(root)** → **Save**.
 3. Edit the files, or point your AI agent at your copy and tell it what you want, like "make it a 10-minute gym routine" or "make it pink". [AGENTS.md](AGENTS.md) tells it where everything is.
 
 OpenTendon is built on [OpenStretch](https://github.com/cedric-scheerlinck/openstretch). It uses plain HTML, CSS and JavaScript with no build step or dependencies. Open `index.html` and it runs.
