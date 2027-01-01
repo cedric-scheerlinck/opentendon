@@ -1106,6 +1106,7 @@ const ua = navigator.userAgent,
 let install; // Android's box, when the browser has one ready
 const getting = () => {
   $("get").hidden = added || !(apple || android);
+  $("code").hidden = added || apple || android;
   $("ios").hidden = !apple || inApp;
   $("android").hidden = !android || inApp || !!install;
   $("now").hidden = !inApp && !install;
