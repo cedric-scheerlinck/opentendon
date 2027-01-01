@@ -589,7 +589,7 @@ body:has(#menu[open]) #choose {
   display: block;
   font-size: 24px;
 }
-.home #parts {
+#top.home #parts {
   display: none;
 }
 #picks label {
