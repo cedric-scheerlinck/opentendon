@@ -87,47 +87,44 @@ button {
   border-bottom: 1px solid var(--line);
   padding: 0 8px 0 20px;
 }
-#name {
-  flex: none;
-  margin-left: -8px;
-  padding: 0 8px;
-  border-radius: 12px;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--mat);
-}
-#top button#name:hover {
-  color: var(--mat);
+#name,
+#parts {
+  display: none;
 }
 #part,
 #parts {
-  margin-left: 12px;
-  border-left: 1px solid var(--line);
   font-size: 19px;
   font-weight: 600;
   color: var(--mat);
 }
-#part {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding-left: 20px;
-  text-wrap: balance;
-  line-height: 1.1;
-}
-.home #part,
-#parts {
-  display: none;
+.home #part {
+  font-size: 24px;
 }
 @container (min-width: 760px) {
-  #part {
+  #part,
+  #tools #first {
     display: none;
+  }
+  #name {
+    display: block;
+    flex: none;
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--mat);
+  }
+  #top button#name:hover {
+    color: var(--mat);
   }
   #top:not(.home) #parts {
     display: flex;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+    margin-left: 12px;
+    border-left: 1px solid var(--line);
     padding-left: min(8px, 0.8cqw);
   }
   #parts button {
@@ -463,7 +460,6 @@ dialog header div button {
 }
 #tools {
   display: flex;
-  flex: none;
   margin-left: auto;
 }
 #reset,
@@ -761,7 +757,7 @@ footer:not([data-kind="start"]) #streak {
 #top:not(.home) :is(#share, #choose) {
   display: none;
 }
-.home #never {
+.home :is(#first, #never) {
   display: none;
 }
 [data-kind="start"] #reset {
@@ -815,33 +811,13 @@ footer:not([data-kind="start"]) #go {
     font-size: 17px;
   }
 }
-/* Leave room for two lines of equipment names on phones. */
-@container (max-width: 479px) {
+/* Narrow phones: five icons still fit. */
+@container (max-width: 389px) {
   #top {
     padding: 0 4px 0 16px;
   }
-  #part {
-    margin-left: 4px;
-    padding-left: 10px;
-    font-size: 17px;
-  }
   #tools button {
-    width: min(40px, 10cqw);
-  }
-}
-@container (max-width: 389px) {
-  #top {
-    padding: 0 0 0 8px;
-  }
-  #part {
-    margin-left: 0;
-    padding-left: 6px;
-    font-size: 14px;
-  }
-}
-@container (max-width: 339px) {
-  #name {
-    font-size: 20px;
+    width: min(40px, 10.9cqw);
   }
 }
 /* Phone layout. */
