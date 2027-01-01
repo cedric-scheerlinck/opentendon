@@ -77,18 +77,18 @@ button {
   outline: 3px solid var(--hot);
   outline-offset: -3px;
 }
-/* The top row: the sections on the left (on a phone, only the current one), and the controls on the right. */
+/* Compact screens show the current section. On wide screens only the section list scrolls. */
 #top {
   position: relative;
   z-index: 2;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   height: 52px;
   border-bottom: 1px solid var(--line);
   padding: 0 8px 0 20px;
 }
-#name {
+#name,
+#parts {
   display: none;
 }
 #part,
@@ -97,18 +97,47 @@ button {
   font-weight: 600;
   color: var(--mat);
 }
-#parts {
-  display: none;
-  margin-left: max(-12px, -1.2cqw);
+.home #part {
+  font-size: 24px;
 }
-#parts button {
-  height: 51px;
-  padding: 0 min(12px, 1.2cqw);
-  color: var(--soft);
-}
-#parts [aria-current="true"] {
-  color: var(--mat);
-  box-shadow: inset 0 -3px;
+@container (min-width: 760px) {
+  #part,
+  #tools #first {
+    display: none;
+  }
+  #name {
+    display: block;
+    flex: none;
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--mat);
+  }
+  #top button#name:hover {
+    color: var(--mat);
+  }
+  #top:not(.home) #parts {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin-left: 12px;
+    border-left: 1px solid var(--line);
+    padding-left: min(8px, 0.8cqw);
+  }
+  #parts button {
+    flex: none;
+    white-space: nowrap;
+    height: 51px;
+    padding: 0 min(12px, 1.2cqw);
+    color: var(--soft);
+  }
+  #parts [aria-current="true"] {
+    color: var(--mat);
+    box-shadow: inset 0 -3px;
+  }
 }
 #deck {
   grid-area: 2/1;
@@ -414,6 +443,12 @@ dialog header div button {
   font-weight: 600;
   color: var(--mat);
 }
+#list h3 {
+  margin: 16px 0 0 36px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--soft);
+}
 #list input {
   flex: none;
   width: 22px;
@@ -431,6 +466,7 @@ dialog header div button {
 }
 #tools {
   display: flex;
+  margin-left: auto;
 }
 #reset,
 #tools button {
@@ -545,12 +581,6 @@ body:has(#menu[open]) #choose {
     width: min(100%, (100cqh - 230px) * 1.5);
     justify-self: end;
   }
-  #part {
-    display: none;
-  }
-  #parts {
-    display: block;
-  }
 }
 /* The start card: a panel for each choice. A tap between the buttons does nothing, so a near miss can't start the timer. */
 #deck > :first-child {
@@ -584,13 +614,6 @@ body:has(#menu[open]) #choose {
   font-size: 20px;
   line-height: 26px;
   font-weight: 600;
-}
-.home #part {
-  display: block;
-  font-size: 24px;
-}
-.home #parts {
-  display: none;
 }
 #picks label {
   position: relative;
@@ -821,12 +844,6 @@ footer:not([data-kind="start"]) #go {
   }
 }
 @container (orientation:landscape) and (max-height:500px) {
-  #part {
-    display: block;
-  }
-  #parts {
-    display: none;
-  }
   .slide {
     display: grid;
     align-items: center;
@@ -857,59 +874,8 @@ footer:not([data-kind="start"]) #go {
     padding: 4px 16px;
   }
 }
-/* On a computer: the name stays at the left and leads home, and the start card links to the code. */
 @media not (pointer: coarse) {
   #get[hidden] + #code {
     display: block;
-  }
-  #tools #first,
-  .home #part {
-    display: none;
-  }
-  #name {
-    display: block;
-    margin-left: -8px;
-    padding: 0 8px;
-    border-radius: 12px;
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--mat);
-  }
-  #top button#name:hover {
-    color: var(--mat);
-  }
-  #tools {
-    margin-left: auto;
-  }
-  #part,
-  #parts {
-    margin-left: 12px;
-    border-left: 1px solid var(--line);
-    padding-left: 20px;
-  }
-  #parts {
-    padding-left: min(8px, 0.8cqw);
-  }
-  @container (min-width: 900px) {
-    #top #part {
-      display: none;
-    }
-    #top #parts {
-      display: flex;
-    }
-  }
-  /* In a narrow window the section names go first, down to the current one, then that one too. */
-  @container (max-width: 899px) {
-    #parts {
-      display: none;
-    }
-    #part {
-      display: block;
-    }
-  }
-  @container (max-width: 519px) {
-    #part {
-      display: none;
-    }
   }
 }

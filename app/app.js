@@ -76,7 +76,8 @@ try {
 } catch {}
 const dayNow = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const card = deck.firstElementChild, // the start card
-  START = { id: "start" };
+  START = { id: "start" },
+  sectionOf = (s) => s.gym || s.part;
 // Work out today's exercises from the picks. What holds no exercises, because they are all hidden, can't be picked.
 const deal = () => {
   const pool = (place, body) =>
@@ -109,7 +110,7 @@ const build = (id) => {
   turning = null;
   const list = today.filter((s) => !hidden.has(s.id));
   S = [START, ...list];
-  parts = [...new Set(list.map((s) => s.part))];
+  parts = [...new Set(list.map(sectionOf))];
   while (deck.children[1]) deck.children[1].remove(); // the start card stays, and so does the focus on its buttons
   card.insertAdjacentHTML(
     "afterend",
@@ -130,15 +131,24 @@ const build = (id) => {
 };
 let cur = -1,
   clock = 0;
+const revealSection = () => {
+  $("parts").querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+};
+new ResizeObserver(revealSection).observe($("parts"));
 const show = (i) => {
   if (i === cur) return;
+  const previousSection = cur < 0 ? null : sectionOf(S[cur]),
+    section = sectionOf(S[i]);
   cur = i;
   clock = 0;
   near();
-  $("part").textContent = S[i].part || $("name").textContent;
   $("top").classList.toggle("home", !i);
   $("sub").ariaLive = i ? "off" : "polite"; // there it says what the picks add up to
-  for (const b of $("parts").children) b.setAttribute("aria-current", b.textContent === S[i].part);
+  if (section !== previousSection) {
+    $("part").textContent = section || $("name").textContent;
+    for (const b of $("parts").children) b.setAttribute("aria-current", b.textContent === section);
+    revealSection();
+  }
 };
 const measure = () => deck.getBoundingClientRect().height; // one slide
 let settle,
@@ -236,8 +246,8 @@ const follow = (x) => {
   const d = x < 0 ? 1 : -1;
   if (drag?.d !== d) {
     drag?.el?.remove();
-    const next = parts[parts.indexOf(S[cur].part) + d],
-      j = next ? S.findIndex((s) => s.part === next) : d < 0 && cur ? 0 : -1; // before the first section is the start card
+    const next = parts[parts.indexOf(sectionOf(S[cur])) + d],
+      j = next ? S.findIndex((s) => sectionOf(s) === next) : d < 0 && cur ? 0 : -1; // before the first section is the start card
     drag = { d, j };
     if (j >= 0 && !still()) {
       rest(j, true);
@@ -275,7 +285,7 @@ $("app").addEventListener(
   "touchstart",
   (e) => {
     const t = e.touches[0];
-    if (e.touches.length === 1 && !drag && !between() && !e.target.closest(".pop"))
+    if (e.touches.length === 1 && !drag && !between() && !e.target.closest(".pop, #parts"))
       from = { x: t.clientX, y: t.clientY, dx: 0, v: 0 };
   },
   { passive: true },
@@ -321,7 +331,7 @@ $("app").addEventListener(
       x = e.deltaX * unit,
       a = Math.abs(x);
     if (Math.abs(e.deltaY * unit) > 8) own = false;
-    if (a <= Math.abs(e.deltaY) || e.ctrlKey || e.target.closest(".pop")) return;
+    if (a <= Math.abs(e.deltaY) || e.ctrlKey || e.target.closest(".pop, #parts")) return;
     e.preventDefault();
     clearTimeout(quiet);
     quiet = setTimeout(() => {
@@ -887,7 +897,7 @@ function menu(open = false) {
 }
 $("pick").onclick = () => menu(!popped());
 $("parts").onclick = (e) => {
-  const i = S.findIndex((s) => s.part === e.target.textContent);
+  const i = S.findIndex((s) => sectionOf(s) === e.target.textContent);
   if (i >= 0) go(i, true);
 };
 $("chimes").insertAdjacentHTML(
@@ -996,14 +1006,17 @@ $("undo").onclick = () => {
   build(lately);
   toast();
 };
-// The checklist: ticked ones are shown. A section's own box ticks or clears all of it.
+// Keep one Gym checkbox, with the routine's stations under it in exercise order.
 $("list").innerHTML = [...new Set(ALL.map((s) => s.part))]
-  .map(
-    (p) =>
-      `<div><label class="group"><input type="checkbox">${p}</label>${ALL.filter((s) => s.part === p)
-        .map((s) => `<label><input type="checkbox" value="${s.id}">${s.title}</label>`)
-        .join("")}</div>`,
-  )
+  .map((p) => {
+    const rows = ALL.filter((s) => s.part === p)
+      .map((s, i, group) => {
+        const station = s.gym && s.gym !== group[i - 1]?.gym ? `<h3>${s.gym}</h3>` : "";
+        return `${station}<label><input type="checkbox" value="${s.id}">${s.title}</label>`;
+      })
+      .join("");
+    return `<div><label class="group"><input type="checkbox">${p}</label>${rows}</div>`;
+  })
   .join("");
 const boxes = [...$("list").querySelectorAll("[value]")];
 const tally = () => {
