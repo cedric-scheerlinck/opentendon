@@ -478,6 +478,7 @@ const rest = (i, now) => {
 // ---- The timer ----
 // Get ready, exercise, switch sides, scroll on, and again to the end.
 let sound = true,
+  endingSound = false,
   running = false,
   loaded = -1,
   steps = [],
@@ -487,6 +488,7 @@ let sound = true,
   tapped = false; // the first hold began with a tap, without the time to get ready
 try {
   sound = kept("sound") !== "off";
+  endingSound = kept("endingSound") === "on";
 } catch {}
 // The first exercise waits for a tap, which skips its get-ready time, so it only needs a number there.
 const stepsOf = (i, from) =>
@@ -726,7 +728,7 @@ let newStars = () => {
 const endingOf = (secs) => {
   const name = endingFor(secs / 60),
     stars = newStars(),
-    key = [name, sound && chime, still(), stars].join();
+    key = [name, sound && chime, endingSound, still(), stars].join();
   if (name && (made.key !== key || made.used)) {
     const e = ending(name, {
         box: $("app"),
@@ -734,7 +736,13 @@ const endingOf = (secs) => {
         still: still(),
         dark: home,
         stars,
-        first: sound ? chimeWave(chime, RATE) : null,
+        hasSound: sound,
+        heard: sound && endingSound,
+        onHear: (on) => {
+          endingSound = on;
+          keep("endingSound", on ? "on" : "off");
+        },
+        first: sound && endingSound ? chimeWave(chime, RATE) : null,
       }),
       it = (made = { key, e, name });
     e.prepare().then(() => (it.ready = true));
@@ -751,9 +759,10 @@ const prime = () => {
     )
     .catch(() => {});
 };
-const playFile = async (url) => {
+const playFile = async (url, at = 0) => {
   if (!sound || !url) return null;
   player.src = url;
+  if (at > 0) player.currentTime = at;
   await Promise.race([player.play().catch(() => {}), new Promise((ok) => setTimeout(ok, 500))]);
   return player;
 };
@@ -768,7 +777,7 @@ const celebrate = async () => {
       await fetchEnding();
       it = endingOf(spent);
       if (it) await Promise.all([chimed, it.e.prepare()]);
-    } else if (sound && still()) ring(); // the still one has no sound of its own
+    } else if (sound && (still() || !endingSound)) ring(); // the still or muted ending has no sound of its own
     if (treat !== mine) return;
     if (it) {
       if (seen) paint(loaded, seen[1], false); // he stays as he is while it gets dark
@@ -800,6 +809,7 @@ for (const type of ["touchstart", "touchend", "pointerdown", "mousedown", "click
       // A long swipe on a trackpad, or a key held down, can outlast it.
       const rest = shut === type && (type === "wheel" ? e.timeStamp - held < 250 : e.repeat);
       if (!showing() && !rest) return (shut = "");
+      if (showing() && e.target.closest?.(".ending .hear")) return;
       shut = type;
       held = e.timeStamp;
       e.stopImmediatePropagation();
@@ -1168,24 +1178,14 @@ if (asked > 0 && asked <= 60) peek(asked);
 deck.focus({ preventScroll: true });
 
 navigator.serviceWorker?.register("sw.js").catch(() => {}); // keeps a copy, so it opens offline
-// Counts a visit when the app is opened, on the web or from the home screen, but not when the browser asks not to be tracked.
-// It says which of the two was opened, /opentendon or /opentendon-app, and which page led here; GoatCounter works out the browser and the country, and counts someone who comes back within 8 hours once.
-// If it fails, nothing happens and it isn't tried again. It is a POST because sw.js leaves those alone, so it is never saved, and opening it offline isn't counted. Copies at another address send nothing.
+// Counts a visit when the page is opened and which page led here. Home-screen opens are labeled /opentendon-app (a dashboard label, not a real URL).
+// It is a POST because sw.js leaves those alone, so it is never saved. Copies at another address send nothing.
 const COUNTER = "cedrics"; // the GoatCounter site code. Empty: nothing is sent
-if (
-  COUNTER &&
-  location.hostname === "www.cedricscheerlinck.com" &&
-  navigator.doNotTrack !== "1" &&
-  !navigator.globalPrivacyControl
-)
+if (COUNTER && location.hostname === "www.cedricscheerlinck.com")
   fetch(
     `https://${COUNTER}.goatcounter.com/count?p=/opentendon${added ? "-app" : ""}&r=${encodeURIComponent(document.referrer)}`,
     {
       method: "POST",
       mode: "no-cors",
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      headers: { "Accept-Language": "*" }, // instead of the person's own languages
-      keepalive: true,
     },
   ).catch(() => {});

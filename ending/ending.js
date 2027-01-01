@@ -42,7 +42,10 @@ const endingFor = (minutes) =>
 // dark: called once, when nothing behind it shows any more: the time to change what it will fade back to.
 // stars: the new stars of the streak, which it ends on: [before, after, the number], or null.
 // play(url): plays a sound file and gives the audio element, or null when the sound is off. still: no movement at all.
-const ending = (name, { box, play = () => null, still = false, first, stars, dark = () => {} }) => {
+const ending = (
+  name,
+  { box, play = () => null, still = false, first, stars, dark = () => {}, hasSound = true, heard: hearOn = false, onHear = () => {} },
+) => {
   const E = { ...ENDINGS[name] },
     CODA = E.day[0], // when the stars begin: the ending used to fade out here
     pose = WATCHING,
@@ -54,8 +57,8 @@ const ending = (name, { box, play = () => null, still = false, first, stars, dar
     between = (a, z, t) => ease((t - a) / (z - a)),
     layer = document.createElement("div");
   layer.className = "ending";
-  layer.innerHTML = `<canvas class="sky"></canvas><canvas class="stars"></canvas><canvas class="him"></canvas><i class="glow"></i><p class="say" aria-live="polite"></p>`;
-  const [backdrop, above, him, halo, say] = layer.children;
+  layer.innerHTML = `<canvas class="sky"></canvas><canvas class="stars"></canvas><canvas class="him"></canvas><i class="glow"></i><p class="say" aria-live="polite"></p><button class="hear" type="button" aria-label="Ending music" aria-pressed="${hearOn}" ${still || !hasSound ? "hidden" : ""}><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5Z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="lbl">${hearOn ? "Sound on" : "Sound off"}</span></button>`;
+  const [backdrop, above, him, halo, say, hearBtn] = layer.children;
   if (stars) {
     E.secs += starTime(stars);
     E.day = E.day.map((t) => t + starTime(stars));
@@ -292,30 +295,48 @@ const ending = (name, { box, play = () => null, still = false, first, stars, dar
         started = setTimeout(this.stop, 7000);
         return end;
       }
-      const audio = await play(sound);
       let last = 0,
         t = 0,
         heard = 0, // where the sound was at the last picture
         skipped = false,
-        again = false;
+        again = false,
+        musicOn = hearOn;
+      hearBtn.onclick = async () => {
+        musicOn = !musicOn;
+        hearBtn.setAttribute("aria-pressed", musicOn);
+        hearBtn.querySelector(".lbl").textContent = musicOn ? "Sound on" : "Sound off";
+        onHear(musicOn);
+        if (!musicOn) {
+          layer.audio?.pause();
+          return;
+        }
+        const a = layer.audio || (sound ? (layer.audio = await play(sound, t)) : null);
+        if (!a || !musicOn || over) return;
+        if (Math.abs(a.currentTime - t) > 0.25) a.currentTime = t;
+        heard = 0;
+        skipped = true;
+        a.play().catch(() => {});
+      };
+      layer.audio = musicOn ? await play(sound) : null;
       const tick = (now) => {
         const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
         last = now;
         t += dt;
         // The picture never waits for the sound: a phone can say that it plays while nothing moves.
         // Once the sound does move, small gaps close gently. If it started late, it skips to where the picture is.
-        if (audio && !audio.paused && !over) {
-          const at = audio.currentTime,
+        const a = layer.audio;
+        if (musicOn && a && !a.paused && !over) {
+          const at = a.currentTime,
             gap = at - t;
           if (at > heard) {
-            if (gap < -0.25 && !skipped) ((skipped = true), (audio.currentTime = t));
+            if (gap < -0.25 && !skipped) ((skipped = true), (a.currentTime = t));
             else t += gap > 0.25 ? gap : gap * 0.05;
           } else if (!heard && t > 1.2 && !again) {
             again = true; // stuck at the start: one more try
-            audio.load();
-            audio.play().catch(() => {});
+            a.load();
+            a.play().catch(() => {});
           }
-          heard = audio.currentTime;
+          heard = a.currentTime;
         }
         if (t >= E.secs || layer.clientWidth !== Math.round(W)) return this.stop(); // it was made for this screen, so turning the phone ends it
         // A phone that can't even make 27 pictures a second gets fewer dots, as long as that helps. One that saves power is held at 30, and keeps them all.
