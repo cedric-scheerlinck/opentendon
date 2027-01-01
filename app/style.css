@@ -443,6 +443,12 @@ dialog header div button {
   font-weight: 600;
   color: var(--mat);
 }
+#list h3 {
+  margin: 16px 0 0 36px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--soft);
+}
 #list input {
   flex: none;
   width: 22px;
