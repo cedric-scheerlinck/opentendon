@@ -906,4 +906,19 @@ footer:not([data-kind="start"]) #go {
   #parts button {
     flex: none;
   }
+  /* Narrow desktop windows use the current section title in place of the name and full navigation. */
+  @container (max-width: 899px) {
+    #top #name,
+    #top #parts {
+      display: none;
+    }
+    #top #part {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
 }
