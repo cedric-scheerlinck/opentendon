@@ -914,6 +914,9 @@ footer:not([data-kind="start"]) #go {
     }
     #top #part {
       display: block;
+      margin-left: 0;
+      border-left: 0;
+      padding-left: 0;
       flex: 1 1 auto;
       min-width: 0;
       overflow: hidden;
