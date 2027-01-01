@@ -659,8 +659,8 @@ body:has(#menu[open]) #choose {
   text-underline-offset: 4px;
   color: var(--mat);
 }
-#code {
-  display: none;
+#code:not([hidden]) {
+  display: block;
 }
 /* Shorter screens pack it closer. */
 @container (max-height: 619px) {
@@ -872,10 +872,5 @@ footer:not([data-kind="start"]) #go {
   }
   #bar {
     padding: 4px 16px;
-  }
-}
-@media not (pointer: coarse) {
-  #get[hidden] + #code {
-    display: block;
   }
 }
