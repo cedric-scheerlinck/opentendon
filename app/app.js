@@ -35,7 +35,37 @@ const planOf = (s) => {
     }
   return plan;
 };
-const ALL = EXERCISES.map((s) => ({ ...s, plan: planOf(s) }));
+// Every way to do an exercise. It keeps its id, tendon and area, so its days, slot and whether it is hidden stay the same.
+const byId = Object.fromEntries(EXERCISES.map((s) => [s.id, s]));
+const WAYS = Object.fromEntries(
+  EXERCISES.map((s) => [
+    s.id,
+    [
+      s,
+      ...(s.alts || []).map((a) => {
+        const ref = a.use ? byId[a.use] : null;
+        return {
+          ...s,
+          ...(ref && {
+            title: ref.title,
+            how: ref.how,
+            time: ref.time,
+            place: ref.place,
+            needs: ref.needs,
+            easier: ref.easier,
+            care: ref.care,
+            near: ref.near,
+            pose: ref.pose,
+          }),
+          ...a,
+          id: s.id,
+          tendon: s.tendon,
+          area: s.area,
+        };
+      }),
+    ].map((way) => ({ ...way, plan: planOf(way) })),
+  ]),
+);
 const TIMES = [5, 10, 15, 20, 30, 0], // minutes, or 0 for all matching exercises
   PLACES = ["Home", "Gym"],
   BODY = { Shoulders: ["Shoulder"], Arms: ["Elbow", "Hand"], Hips: ["Hip"], Knees: ["Knee"], Feet: ["Foot"] }; // the areas of each
@@ -46,6 +76,16 @@ const kept = (key) => localStorage["opentendon-" + key],
       localStorage["opentendon-" + key] = v;
     } catch {}
   };
+let chosenAlt = {}; // { [id]: index in WAYS[id] }
+try {
+  const saved = JSON.parse(kept("alts"));
+  if (saved && typeof saved === "object")
+    for (const id in saved)
+      if (WAYS[id] && Number.isInteger(saved[id]) && saved[id] >= 0 && saved[id] < WAYS[id].length)
+        chosenAlt[id] = saved[id];
+} catch {}
+const fitted = ({ id }) => WAYS[id][chosenAlt[id] || 0];
+let ALL = EXERCISES.map(fitted);
 const $ = (i) => document.getElementById(i),
   deck = $("deck"),
   calm = matchMedia("(prefers-reduced-motion:reduce)");
@@ -104,6 +144,18 @@ const deal = () => {
     }
   }
 };
+const nextWay = (s) => {
+  const ways = WAYS[s.id];
+  return ways[((chosenAlt[s.id] || 0) + 1) % ways.length];
+};
+const toggleHtml = (s) => {
+  if (WAYS[s.id].length < 2) return "";
+  const to = nextWay(s);
+  return `<button class="swap" type="button" aria-label="Switch to ${to.title}"><span>${to.title}</span><i><svg viewBox="0 0 24 24"><path d="M7 4 3.500 8 7 12M3.500 8h15M17 12l3.500 4L17 20M20.500 16h-15" /></svg></i></button>`;
+};
+const descHtml = (s) =>
+  `${s.how}${s.easier ? " Easier: " + s.easier[0].toLowerCase() + s.easier.slice(1) : ""}${s.care ? " " + s.care : ""}`;
+const altLabel = (s) => `${s.pose.alt}. The red spot shows what works: ${s.tendon.toLowerCase().replace("achilles", "Achilles")}.`;
 // Put the shown exercises on the page, opening at the given one, or at the one that has taken its place.
 const build = (id) => {
   ways = [];
@@ -117,7 +169,7 @@ const build = (id) => {
     list
       .map(
         (s) =>
-          `<section class="slide" aria-label="${s.title}"><figure><canvas role="img" aria-label="${s.pose.alt}. The red spot shows what works: ${s.tendon.toLowerCase().replace("achilles", "Achilles")}."></canvas></figure><div class="txt"><h2>${s.title}</h2><p>${s.how}${s.easier ? " Easier: " + s.easier[0].toLowerCase() + s.easier.slice(1) : ""}${s.care ? " " + s.care : ""}</p></div></section>`,
+          `<section class="slide" aria-label="${s.title}"><figure><canvas role="img" aria-label="${altLabel(s)}"></canvas>${toggleHtml(s)}</figure><div class="txt"><h2>${s.title}</h2><p>${descHtml(s)}</p></div></section>`,
       )
       .join(""),
   );
@@ -237,7 +289,7 @@ $("app").onclick = (e) => {
   }
   if (!e.target.closest("button,a,#picks") && !String(getSelection())) press();
   // After a mouse click the keys go back to the page; with the keyboard, focus stays on the button.
-  if (e.detail && e.target.closest("#parts,#first,#name,#reset")) deck.focus({ preventScroll: true });
+  if (e.detail && e.target.closest("#parts,#first,#name,#reset,.swap")) deck.focus({ preventScroll: true });
 };
 // Sideways, by swipe or trackpad, the page moves with the finger and the first exercise of the next or previous section comes in beside it.
 // drag: which way (d), that exercise (j, or -1 past the ends), its picture (el), and whether it has been let go.
@@ -1010,6 +1062,38 @@ $("never").onclick = () => {
   build(s.id);
   toast(s.title + " hidden");
 };
+// Switching between an exercise and its alternatives keeps the id, tendon, routine slot and history.
+deck.addEventListener("click", (e) => {
+  if (!e.target.closest(".swap") || drag || between() || cur < 1) return;
+  const s = S[cur];
+  chosenAlt[s.id] = ((chosenAlt[s.id] || 0) + 1) % WAYS[s.id].length;
+  keep("alts", JSON.stringify(chosenAlt));
+  ALL = EXERCISES.map(fitted);
+  today = today.map(fitted);
+  S = [START, ...S.slice(1).map(fitted)];
+  const next = S[cur],
+    slide = deck.children[cur];
+  slide.setAttribute("aria-label", next.title);
+  slide.querySelector("canvas").setAttribute("aria-label", altLabel(next));
+  slide.querySelector(".txt").innerHTML = `<h2>${next.title}</h2><p>${descHtml(next)}</p>`;
+  slide.querySelector(".swap").outerHTML = toggleHtml(next);
+  const box = $("list").querySelector(`[value="${next.id}"]`);
+  if (box) box.nextSibling.data = next.title;
+  running = false;
+  treat = null;
+  steps = stepsOf(cur, cur - 1);
+  over = tapped = false;
+  k = 0;
+  left = steps[0].secs;
+  clock = 0;
+  ways[cur] = 0;
+  turning = null;
+  paint(cur, moment(), false);
+  prime();
+  awake();
+  draw();
+  if (!e.detail) slide.querySelector(".swap").focus({ preventScroll: true });
+});
 $("undo").onclick = () => {
   hidden.delete(lately);
   save();

@@ -909,6 +909,7 @@ const EXERCISES = [
     needs: ["floor", "sofa"],
     gymToo: true,
     easier: "Lean less.",
+    alts: [{ use: "crossed-ankles" }],
     pose: {
       alt: "Drawn figure kneeling with the heels hooked under a sofa, leaning forward in one straight line from the knees to the head",
       view: [-8, 12],
