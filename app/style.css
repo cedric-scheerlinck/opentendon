@@ -179,44 +179,29 @@ figure canvas {
   z-index: 1;
   top: 10px;
   right: 14px;
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 22px 0 14px;
-  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
   background: #fff;
-  color: var(--dark);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+  color: #17784a;
   box-shadow: 0 2px 10px #10261b1f;
 }
 .swap::before {
   content: ""; /* a little more room to tap */
   position: absolute;
-  inset: -8px -14px -10px;
+  inset: -8px -10px;
 }
-.swap i {
-  position: absolute;
-  right: -6px;
-  bottom: -6px;
-  display: grid;
-  place-items: center;
+.swap svg {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  background: var(--mat);
-  color: var(--on);
-  box-shadow: 0 0 0 2px var(--picture);
-}
-.swap i svg {
-  width: 14px;
-  height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2.4;
+  stroke-width: 2.2;
 }
 h2 {
   font-size: clamp(32px, 4.4cqw, 52px);

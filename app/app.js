@@ -151,7 +151,7 @@ const nextWay = (s) => {
 const toggleHtml = (s) => {
   if (WAYS[s.id].length < 2) return "";
   const to = nextWay(s);
-  return `<button class="swap" type="button" aria-label="Switch to ${to.title}"><span>${to.title}</span><i><svg viewBox="0 0 24 24"><path d="M7 4 3.500 8 7 12M3.500 8h15M17 12l3.500 4L17 20M20.500 16h-15" /></svg></i></button>`;
+  return `<button class="swap" type="button" aria-label="Switch to ${to.title}" title="Switch to ${to.title}"><svg viewBox="0 0 24 24"><path d="M7 4 3.500 8 7 12M3.500 8h15M17 12l3.500 4L17 20M20.500 16h-15" /></svg></button>`;
 };
 const descHtml = (s) =>
   `${s.how}${s.easier ? " Easier: " + s.easier[0].toLowerCase() + s.easier.slice(1) : ""}${s.care ? " " + s.care : ""}`;
