@@ -355,7 +355,6 @@ const ending = (
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
-      layer.audio = audio;
       return end;
     },
     stop() {
