@@ -80,3 +80,50 @@ body,
 .night :is(body, #edge) {
   background: #080c20;
 }
+.ending .hear {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1.5px solid #f3f5ff80;
+  border-radius: 9999px;
+  background: #080c20b8;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px #00000070;
+  color: #f3f5ff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+}
+.ending .hear[hidden] {
+  display: none;
+}
+.ending .hear:active {
+  transform: scale(0.94);
+}
+.ending .hear[aria-pressed="true"] {
+  border-color: #6fd89fcc;
+  background: #0e2c1fcc;
+  box-shadow: 0 0 18px #6fd89f44, 0 4px 18px #00000070;
+  color: #fff;
+}
+.ending .hear svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ending .hear[aria-pressed="true"] .off,
+.ending .hear[aria-pressed="false"] .on {
+  display: none;
+}
