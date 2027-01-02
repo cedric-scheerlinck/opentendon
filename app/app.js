@@ -80,13 +80,15 @@ const card = deck.firstElementChild, // the start card
   sectionOf = (s) => s.gym || s.part;
 // Work out today's exercises from the picks. What holds no exercises, because they are all hidden, can't be picked.
 const deal = () => {
-  const pool = (place, body) =>
-      ALL.filter(
+  const pool = (place, body) => {
+      const list = ALL.filter(
         (s) =>
           !hidden.has(s.id) &&
           (place === "Gym" ? s.gym || s.gymToo : !s.gym) &&
           (!body.length || body.some((b) => s.area.some((a) => BODY[b].includes(a)))),
-      ),
+      );
+      return place === "Gym" ? [...list.filter((s) => s.gym), ...list.filter((s) => !s.gym)] : list;
+    },
     canGo = (place) => pool(place, []).length > 0,
     canDo = (b) => pool(picks.place, b ? [b] : []).length > 0;
   if (!canGo(picks.place)) picks.place = "Gym";
