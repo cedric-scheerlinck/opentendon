@@ -88,9 +88,8 @@ const deal = () => {
           (place === "Gym" ? s.gym || s.gymToo : !s.gym) &&
           (!body.length || body.some((b) => s.area.some((a) => BODY[b].includes(a)))),
       );
-      return place === "Gym"
-        ? list
-        : [...list].sort((a, b) => HOME_PARTS.indexOf(a.part) - HOME_PARTS.indexOf(b.part));
+      const byHome = (items) => [...items].sort((a, b) => HOME_PARTS.indexOf(a.part) - HOME_PARTS.indexOf(b.part));
+      return place === "Gym" ? [...list.filter((s) => s.gym), ...byHome(list.filter((s) => !s.gym))] : byHome(list);
     },
     canGo = (place) => pool(place, []).length > 0,
     canDo = (b) => pool(picks.place, b ? [b] : []).length > 0;
