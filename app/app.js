@@ -77,16 +77,21 @@ try {
 const dayNow = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const card = deck.firstElementChild, // the start card
   START = { id: "start" },
+  HOME_PARTS = ["Floor", "Chair", "Standing", "Wall", "Doorway"],
   sectionOf = (s) => s.gym || s.part;
 // Work out today's exercises from the picks. What holds no exercises, because they are all hidden, can't be picked.
 const deal = () => {
-  const pool = (place, body) =>
-      ALL.filter(
+  const pool = (place, body) => {
+      const list = ALL.filter(
         (s) =>
           !hidden.has(s.id) &&
           (place === "Gym" ? s.gym || s.gymToo : !s.gym) &&
           (!body.length || body.some((b) => s.area.some((a) => BODY[b].includes(a)))),
-      ),
+      );
+      return place === "Gym"
+        ? list
+        : [...list].sort((a, b) => HOME_PARTS.indexOf(a.part) - HOME_PARTS.indexOf(b.part));
+    },
     canGo = (place) => pool(place, []).length > 0,
     canDo = (b) => pool(picks.place, b ? [b] : []).length > 0;
   if (!canGo(picks.place)) picks.place = "Gym";
@@ -1017,7 +1022,8 @@ $("undo").onclick = () => {
   toast();
 };
 // Keep one Gym checkbox, with the routine's stations under it in exercise order.
-$("list").innerHTML = [...new Set(ALL.map((s) => s.part))]
+$("list").innerHTML = [...HOME_PARTS, "Gym"]
+  .filter((p) => ALL.some((s) => s.part === p))
   .map((p) => {
     const rows = ALL.filter((s) => s.part === p)
       .map((s, i, group) => {
