@@ -746,7 +746,7 @@ const EXERCISES = [
   },
   {
     id: "chair-bridge",
-    part: "Floor",
+    part: "Chair",
     area: ["Hip", "Knee"],
     tendon: "Hamstring tendon",
     title: "Chair bridge",
@@ -787,7 +787,7 @@ const EXERCISES = [
   },
   {
     id: "hip-thrust",
-    part: "Floor",
+    part: "Chair",
     area: ["Hip"],
     tendon: "Gluteal tendons",
     title: "One-leg hip thrust",
@@ -999,7 +999,7 @@ const EXERCISES = [
   },
   {
     id: "chair-l-sit",
-    part: "Floor",
+    part: "Chair",
     area: ["Hip", "Elbow"],
     tendon: "Hip flexor tendon",
     title: "L-sit",
@@ -1099,7 +1099,7 @@ const EXERCISES = [
   },
   {
     id: "copenhagen-plank",
-    part: "Floor",
+    part: "Chair",
     area: ["Hip"],
     tendon: "Inner thigh tendons",
     title: "Copenhagen plank",
@@ -1445,7 +1445,7 @@ const EXERCISES = [
   },
   {
     id: "chair-dip",
-    part: "Floor",
+    part: "Chair",
     area: ["Elbow"],
     tendon: "Triceps tendon",
     title: "Chair dip",
@@ -1485,7 +1485,7 @@ const EXERCISES = [
   },
   {
     id: "chair-pike",
-    part: "Floor",
+    part: "Chair",
     area: ["Shoulder", "Elbow"],
     tendon: "Rotator cuff, top",
     title: "Pike press-up",
@@ -1600,7 +1600,7 @@ const EXERCISES = [
   },
   {
     id: "heel-raise",
-    part: "Legs",
+    part: "Wall",
     area: ["Foot"],
     tendon: "Achilles tendon",
     title: "Heel raise",
@@ -1631,7 +1631,7 @@ const EXERCISES = [
   },
   {
     id: "bent-heel-raise",
-    part: "Legs",
+    part: "Wall",
     area: ["Foot"],
     tendon: "Achilles tendon",
     title: "Bent-knee heel raise",
@@ -1658,7 +1658,7 @@ const EXERCISES = [
   },
   {
     id: "towel-heel-raise",
-    part: "Legs",
+    part: "Wall",
     area: ["Foot"],
     tendon: "Sole of the foot",
     title: "Towel heel raise",
@@ -1689,7 +1689,7 @@ const EXERCISES = [
   },
   {
     id: "split-squat",
-    part: "Legs",
+    part: "Standing",
     area: ["Knee"],
     tendon: "Tendon below the kneecap",
     title: "Split squat",
@@ -1718,7 +1718,7 @@ const EXERCISES = [
   },
   {
     id: "chair-split-squat",
-    part: "Legs",
+    part: "Chair",
     area: ["Knee"],
     tendon: "Tendon below the kneecap",
     title: "Chair split squat",
@@ -1760,7 +1760,7 @@ const EXERCISES = [
   },
   {
     id: "pistol-squat",
-    part: "Legs",
+    part: "Standing",
     area: ["Knee"],
     tendon: "Tendon below the kneecap",
     title: "One-leg squat",
@@ -1825,7 +1825,7 @@ const EXERCISES = [
   },
   {
     id: "sissy-squat",
-    part: "Legs",
+    part: "Doorway",
     area: ["Knee"],
     tendon: "Tendon below the kneecap",
     title: "Sissy squat",
@@ -1869,7 +1869,7 @@ const EXERCISES = [
   },
   {
     id: "side-lunge",
-    part: "Legs",
+    part: "Standing",
     area: ["Hip", "Knee"],
     tendon: "Inner thigh tendons",
     title: "Deep side lunge",
@@ -1923,7 +1923,7 @@ const EXERCISES = [
   },
   {
     id: "one-leg-wall-sit",
-    part: "Legs",
+    part: "Wall",
     area: ["Knee"],
     tendon: "Tendon above the kneecap",
     title: "One-leg wall sit",
@@ -1956,7 +1956,7 @@ const EXERCISES = [
   },
   {
     id: "tiptoe-wall-sit",
-    part: "Legs",
+    part: "Wall",
     area: ["Foot", "Knee"],
     tendon: "Achilles tendon",
     title: "Tiptoe wall sit",
@@ -1990,7 +1990,7 @@ const EXERCISES = [
   },
   {
     id: "toe-lift",
-    part: "Legs",
+    part: "Wall",
     area: ["Foot"],
     tendon: "Front ankle tendon",
     title: "Toe lift",
@@ -2018,7 +2018,7 @@ const EXERCISES = [
   },
   {
     id: "press-out",
-    part: "Shoulders",
+    part: "Wall",
     area: ["Shoulder"],
     tendon: "Rotator cuff, back",
     title: "Press out",
@@ -2052,7 +2052,7 @@ const EXERCISES = [
   },
   {
     id: "press-in",
-    part: "Shoulders",
+    part: "Doorway",
     area: ["Shoulder"],
     tendon: "Rotator cuff, front",
     title: "Press in",
@@ -2087,7 +2087,7 @@ const EXERCISES = [
   },
   {
     id: "arm-back",
-    part: "Shoulders",
+    part: "Wall",
     area: ["Shoulder", "Elbow"],
     tendon: "Rotator cuff, back",
     title: "Arm back",
@@ -2122,7 +2122,7 @@ const EXERCISES = [
   },
   {
     id: "door-press",
-    part: "Shoulders",
+    part: "Doorway",
     area: ["Shoulder"],
     tendon: "Chest tendon",
     title: "Doorway press",
@@ -2160,7 +2160,7 @@ const EXERCISES = [
   },
   {
     id: "overhead-press",
-    part: "Shoulders",
+    part: "Doorway",
     area: ["Shoulder", "Elbow"],
     tendon: "Rotator cuff, top",
     title: "Overhead press",
@@ -2198,7 +2198,7 @@ const EXERCISES = [
   },
   {
     id: "wall-handstand",
-    part: "Shoulders",
+    part: "Wall",
     area: ["Shoulder"],
     tendon: "Rotator cuff, top",
     title: "Wall handstand",
@@ -2244,7 +2244,7 @@ const EXERCISES = [
   },
   {
     id: "knuckles-up",
-    part: "Arms",
+    part: "Standing",
     area: ["Elbow", "Hand"],
     tendon: "Outer elbow tendon",
     title: "Knuckles up",
@@ -2279,7 +2279,7 @@ const EXERCISES = [
   },
   {
     id: "knuckles-down",
-    part: "Arms",
+    part: "Standing",
     area: ["Elbow", "Hand"],
     tendon: "Inner elbow tendon",
     title: "Fist curl",
@@ -2314,7 +2314,7 @@ const EXERCISES = [
   },
   {
     id: "towel-wring",
-    part: "Arms",
+    part: "Standing",
     area: ["Elbow", "Hand"],
     tendon: "Outer elbow tendon",
     title: "Towel wring",
@@ -2349,7 +2349,7 @@ const EXERCISES = [
   },
   {
     id: "frame-pull",
-    part: "Arms",
+    part: "Doorway",
     area: ["Hand"],
     tendon: "Finger tendons",
     title: "Door frame pull",
@@ -2392,7 +2392,7 @@ const EXERCISES = [
   },
   {
     id: "fingers-open",
-    part: "Arms",
+    part: "Standing",
     area: ["Hand"],
     tendon: "Finger tendons, back",
     title: "Fingers open",
@@ -2436,7 +2436,7 @@ const EXERCISES = [
   },
   {
     id: "thumb-lift",
-    part: "Arms",
+    part: "Standing",
     area: ["Hand"],
     tendon: "Thumb tendons",
     title: "Thumb lift",
